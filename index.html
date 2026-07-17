@@ -3,38 +3,87 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAMEEMA STORE</title>
     
-    <!-- Bagian ini penting agar saat di-share ke WA, muncul preview yang bagus -->
-    <title>Sameema Store Katalog</title>
-    <meta name="description" content="Temukan produk terbaik kami dengan harga terjangkau di sini.">
-    <meta property="og:title" content="Sameema Store Katalog">
-    <meta property="og:description" content="Temukan produk terbaik kami dengan harga terjangkau di sini.">
-    <!-- Ganti URL di bawah dengan link foto logo/toko Anda untuk preview WA -->
-    <meta property="og:image" content="https://drive.google.com/file/d/1Qs9Ot939u6gMTF8-LMzCzc7sjtI87cEd/view?usp=drive_link"> 
+    <!-- Preview Cantik saat Link di-share di WhatsApp -->
+    <meta property="og:title" content="SAMEEMA STORE">
+    <meta property="og:description" content="Selamat datang di Sameema Store. Temukan produk terbaik kami di sini.">
+    <meta property="og:image" content="https://drive.google.com/file/d/1Qs9Ot939u6gMTF8-LMzCzc7sjtI87cEd/view?usp=drive_link"> <!-- Ganti dengan URL logo toko Anda -->
 
     <style>
-        * {
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
             margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+            background-color: #f7f9fa;
+            color: #333;
+            text-align: center;
+            padding: 20px;
         }
-        body, html {
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            background-color: #ffffff;
+        .loading-spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border-left-color: #007bff;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
         }
-        iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .btn {
+            display: inline-block;
+            background-color: #007bff;
+            color: white;
+            padding: 14px 28px;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-top: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
         }
     </style>
 </head>
 <body>
 
-    <!-- GANTI URL DI BAWAH INI DENGAN LINK /exec WEB APP GOOGLE APPS SCRIPT ANDA -->
-    <iframe src="https://script.google.com/macros/s/AKfycbwc-IzPz9FKVLM1PD2GSHtd46s8o138NygJrUxsUDwNamV3Xy3rWIu9DMDju67dlfBrqA/exec"></iframe>
+    <div class="loading-spinner"></div>
+    <h3>Menghubungkan ke Sameema Store...</h3>
+    <p style="color: #666; font-size: 14px;">Mohon tunggu sebentar, Anda sedang dialihkan secara aman.</p>
+    
+    <!-- PENTING: Ganti URL di bawah ini dengan Link /exec Google Apps Script Anda yang asli -->
+    <a id="targetLink" class="btn" href="https://script.google.com/macros/s/AKfycbwc-IzPz9FKVLM1PD2GSHtd46s8o138NygJrUxsUDwNamV3Xy3rWIu9DMDju67dlfBrqA/exec">Buka Manual</a>
 
+    <script>
+        // PENTING: Masukkan Link /exec Google Apps Script Anda di sini
+        const webAppUrl = "https://script.google.com/macros/s/AKfycbwc-IzPz9FKVLM1PD2GSHtd46s8o138NygJrUxsUDwNamV3Xy3rWIu9DMDju67dlfBrqA/exec";
+
+        // Ambil parameter bawaan (jika ada yang share link detail produk seperti ?view=detail&id=123)
+        const currentQuery = window.location.search;
+        const finalUrl = webAppUrl + currentQuery;
+        
+        // Perbarui link pada tombol manual
+        document.getElementById("targetLink").href = finalUrl;
+
+        const ua = navigator.userAgent || navigator.vendor || window.opera;
+        const isWhatsApp = (ua.indexOf("WhatsApp") > -1);
+
+        if (isWhatsApp) {
+            if (ua.indexOf("Android") > -1) {
+                // Trik khusus Android: Memaksa keluar dari WhatsApp dan membuka Google Chrome asli
+                window.location.href = "intent://" + finalUrl.replace(/^https?:\/\//, "") + "#Intent;scheme=https;package=com.android.chrome;end";
+            } else {
+                // Untuk iOS/iPhone: Langsung alihkan (user akan membuka via in-app browser Safari WA yang lebih stabil)
+                window.location.href = finalUrl;
+            }
+        } else {
+            // Jika dibuka di Chrome/Safari biasa, langsung alihkan tanpa basa-basi
+            window.location.href = finalUrl;
+        }
+    </script>
 </body>
 </html>
+
